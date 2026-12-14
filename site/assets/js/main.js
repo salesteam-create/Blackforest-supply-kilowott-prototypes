@@ -119,33 +119,43 @@
     heroIntro();
   }
 
-  /* ---------------- Hero slideshow ---------------- */
+  /* ---------------- Hero slideshow (video) ---------------- */
   const slides = $$('.hero__slide');
+  const vids = slides.map(s => $('video', s));
+  const playVid = i => { const v = vids[i]; if (!v || reduce) return; try { v.currentTime = 0; } catch (e) {} const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+  const stopVid = i => { const v = vids[i]; if (v) v.pause(); };
+  if (slides.length) playVid(0);
   if (slides.length > 1) {
     const dots = $$('.hero__dots i');
     let cur = 0;
-    const DUR = 6.5;
+    const durOf = i => parseFloat(slides[i].dataset.dur) || 6.5;
     const kenBurns = i => {
-      if (!motion) return;
-      gsap.fromTo(slides[i], { scale: 1.12, xPercent: 0 }, { scale: 1.02, xPercent: i % 2 ? 1.5 : -1.5, duration: DUR + 2, ease: 'none' });
-      if (dots[i]) gsap.fromTo(dots[i], { scaleY: 0 }, { scaleY: 1, duration: DUR, ease: 'none' });
+      const D = durOf(i);
+      if (motion) gsap.fromTo(slides[i], { scale: 1.08, xPercent: 0 }, { scale: 1.02, xPercent: i % 2 ? 1 : -1, duration: D + 2, ease: 'none' });
+      if (dots[i] && motion) gsap.fromTo(dots[i], { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: D, ease: 'none' });
     };
+    const schedule = () => setTimeout(() => { if (document.hidden) schedule(); else next(); }, durOf(cur) * 1000);
     const next = () => {
       const prev = cur;
       cur = (cur + 1) % slides.length;
+      const nv = vids[(cur + 1) % slides.length];
+      if (nv && nv.preload !== 'auto') { nv.preload = 'auto'; nv.load(); }
       slides[cur].classList.add('is-on');
+      playVid(cur);
       if (motion) {
-        gsap.fromTo(slides[cur], { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'power2.inOut' });
-        gsap.to(slides[prev], { opacity: 0, duration: 1.8, ease: 'power2.inOut', onComplete: () => slides[prev].classList.remove('is-on') });
+        gsap.fromTo(slides[cur], { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut' });
+        gsap.to(slides[prev], { opacity: 0, duration: 1.6, ease: 'power2.inOut', onComplete: () => { slides[prev].classList.remove('is-on'); stopVid(prev); } });
         if (dots[prev]) gsap.to(dots[prev], { scaleY: 0, transformOrigin: 'bottom', duration: .6 });
       } else {
-        slides[prev].classList.remove('is-on');
+        slides[prev].classList.remove('is-on'); stopVid(prev);
         slides[prev].style.opacity = 0; slides[cur].style.opacity = 1;
       }
       kenBurns(cur);
+      schedule();
     };
+    if (vids[1]) vids[1].preload = 'auto';
     kenBurns(0);
-    if (!reduce) setInterval(() => { if (!document.hidden) next(); }, DUR * 1000);
+    if (!reduce) schedule();
   }
 
   /* Hero scroll-away parallax */

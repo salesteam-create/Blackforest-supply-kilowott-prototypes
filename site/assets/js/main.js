@@ -245,6 +245,31 @@
     vsUs.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
 
+  /* Scroll highlight: words light up one by one as the line scrolls through */
+  $$('[data-hl]').forEach(el => {
+    if (!motion) return;
+    const wrapWords = node => {
+      Array.from(node.childNodes).forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'hl-w'; w.textContent = part; frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrapWords(n);
+      });
+    };
+    wrapWords(el);
+    el.classList.add('is-hl');
+    const words = $$('.hl-w', el);
+    gsap.fromTo(words, { opacity: 0.16 }, {
+      opacity: 1, ease: 'none', stagger: 0.1,
+      scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 42%', scrub: 0.5, refreshPriority: -1 }
+    });
+  });
+
   /* ---------------- Counters ---------------- */
   $$('[data-count]').forEach(el => {
     const to = parseFloat(el.dataset.count);

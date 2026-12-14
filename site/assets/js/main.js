@@ -288,6 +288,34 @@
     });
   });
 
+  /* Rolling (mechanical) counters: each digit is a reel that spins and lands */
+  const ctrSec = $('[data-ctrs]');
+  if (ctrSec && hasGsap && motion) {
+    const strips = [];
+    $$('[data-reel]', ctrSec).forEach((el, ci) => {
+      const target = el.dataset.reel;
+      el.textContent = '';
+      Array.from(target).forEach((ch, di) => {
+        const reel = document.createElement('span'); reel.className = 'reel'; reel.setAttribute('aria-hidden', 'true');
+        const strip = document.createElement('span'); strip.className = 'reel__strip';
+        const d = parseInt(ch, 10);
+        const loops = 2 + ci % 2;
+        const seq = [];
+        for (let k = 0; k < loops * 10; k++) seq.push(k % 10);
+        for (let k = 0; k <= d; k++) seq.push(k);
+        seq.forEach(v => { const s = document.createElement('span'); s.textContent = v; strip.appendChild(s); });
+        reel.appendChild(strip); el.appendChild(reel);
+        strips.push({ strip, steps: seq.length - 1, ci, di });
+      });
+    });
+    ScrollTrigger.create({
+      trigger: ctrSec, start: 'top 55%', once: true,
+      onEnter: () => strips.forEach(({ strip, steps, ci, di }) => {
+        gsap.fromTo(strip, { yPercent: 0 }, { yPercent: -100 * steps / (steps + 1), duration: 2.4 + di * 0.3, delay: ci * 0.18, ease: 'power3.inOut' });
+      })
+    });
+  }
+
   /* ---------------- Counters ---------------- */
   $$('[data-count]').forEach(el => {
     const to = parseFloat(el.dataset.count);

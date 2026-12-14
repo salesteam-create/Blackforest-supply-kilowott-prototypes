@@ -1245,3 +1245,11 @@ h1 .line, h2 .line { vertical-align: top; }
   .btn--ghost::before, .btn--ghost .btn__t, .btn--ghost .arr, .btn--accent::before, .btn--accent .btn__t, .btn--accent .arr { transition: none; }
   .btn--ghost.is-leave .btn__t, .btn--accent.is-leave .btn__t { animation: none; }
 }
+
+/* Full-screen video reveal: opens from a framed panel to full bleed on scroll */
+.vx { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+.vx__frame { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
+.vx__vid { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; display: block; will-change: transform; }
+.vx__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,12,12,.25), transparent 30%, transparent 70%, rgba(12,12,12,.35)); pointer-events: none; }
+.vx.is-live .vx__frame { clip-path: inset(16% 20% 16% 20% round 24px); }
+@media (max-width: 767px) { .vx.is-live .vx__frame { clip-path: inset(22% 6% 22% 6% round 18px); } }

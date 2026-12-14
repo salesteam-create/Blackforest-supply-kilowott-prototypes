@@ -330,6 +330,28 @@
   }
 
   /* ---------------- Quote to delivery: pinned card, text scrolls, images rise from the bottom ---------------- */
+  /* Full-screen video reveal: framed panel opens to full bleed, with parallax inside */
+  const vx = $('[data-vx]');
+  if (vx) {
+    const frame = $('[data-vx-frame]', vx), vid = $('[data-vx-vid]', vx);
+    if (vid && !reduce) {
+      const vio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { vid.preload = 'auto'; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } else vid.pause();
+      }), { threshold: 0.05 });
+      vio.observe(vx);
+    }
+    if (hasGsap && motion) {
+      vx.classList.add('is-live');
+      const phone = matchMedia('(max-width: 767px)').matches;
+      const from = phone ? 'inset(22% 6% 22% 6% round 18px)' : 'inset(16% 20% 16% 20% round 24px)';
+      gsap.fromTo(vid, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: vx, start: 'top bottom', end: 'bottom top', scrub: true, refreshPriority: 2 } });
+      gsap.timeline({ scrollTrigger: { trigger: vx, start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 3 } })
+        .fromTo(frame, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 })
+        .fromTo(vid, { scale: 1.18 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
+        .to({}, { duration: 0.25 });
+    }
+  }
+
   const qd = $('[data-qd]');
   if (qd) {
     const track = $('[data-qd-track]', qd);
@@ -345,7 +367,7 @@
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: qd, start: 'top top', end: () => '+=' + (n - 1) * window.innerHeight * 1.15,
-          pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1
+          pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1
         }
       });
       tl.to({}, { duration: 0.18 });
@@ -618,5 +640,6 @@
     if (el) setTimeout(() => scrollToEl(el), showLoader ? 2600 : 400);
   }
 
+  if (hasGsap) ScrollTrigger.sort();
   window.addEventListener('load', () => hasGsap && ScrollTrigger.refresh());
 })();

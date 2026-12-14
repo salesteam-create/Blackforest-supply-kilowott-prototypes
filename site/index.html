@@ -307,45 +307,48 @@
 </section>
 
 <!-- QUOTE TO DELIVERY (pinned) -->
-<section class="sec flow" data-flow>
+<section class="sec qd-sec" id="process">
   <div class="wrap">
-    <div class="flow__head">
-      <div><h2 data-split>From quote to delivery</h2><p class="lede">You stay in the loop from the first drawing to the day the trucks arrive.</p></div>
-      <div class="tabs" role="tablist">
-        <button class="tab is-on" role="tab" data-flow-tab="0">Send Drawings</button>
-        <button class="tab" role="tab" data-flow-tab="1">Quote &amp; Submittals</button>
-        <button class="tab" role="tab" data-flow-tab="2">Delivery</button>
-      </div>
+    <div class="sec-head">
+      <h2 data-split>From quote to delivery</h2>
+      <p class="lede" data-reveal>You stay in the loop from the first drawing to the day the trucks arrive.</p>
     </div>
-    <div class="flow__stage frame">
-      <div class="flow__panel is-on" data-flow-panel role="tabpanel">
-        <div class="flow__img" style="background-image:url('assets/img/plans.webp')"></div>
-        <div class="flow__copy">
-          <span class="flow__step">Step 01</span>
-          <h3>Send your drawings</h3>
-          <p>Upload plans, elevations or a spec section. The more detail you share, the faster and tighter the quote.</p>
-          <ul class="checks"><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Drawings, DWG and spec sections accepted</li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Brand and profile matched to the spec</li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>A real specialist reviews every request</li></ul>
+  </div>
+  <div class="qd" data-qd>
+    <div class="qd__card">
+      <div class="qd__text">
+        <div class="qd__track" data-qd-track>
+          <div class="qd__step">
+            <div class="qd__copy">
+              <span class="qd__n">01</span>
+              <h3>Send your drawings</h3>
+              <p>Upload plans, elevations or a spec section. The more detail you share, the faster and tighter the quote.</p>
+            </div>
+            <img class="qd__mimg" src="assets/img/plans.webp" alt="Drawings and specifications on a desk" loading="lazy">
+          </div>
+          <div class="qd__step">
+            <div class="qd__copy">
+              <span class="qd__n">02</span>
+              <h3>Quote and submittals</h3>
+              <p>We do the takeoff and return pricing, lead times and approved alternates, then support submittals through approval.</p>
+            </div>
+            <img class="qd__mimg" src="assets/img/team-onsite.webp" alt="Project team reviewing a site" loading="lazy">
+          </div>
+          <div class="qd__step">
+            <div class="qd__copy">
+              <span class="qd__n">03</span>
+              <h3>Delivered to your site</h3>
+              <p>Deliveries are coordinated with your schedule so panels, trim and attachments arrive together and on time.</p>
+            </div>
+            <img class="qd__mimg" src="assets/img/site-aerial.webp" alt="Crew on site ready for delivery" loading="lazy">
+          </div>
         </div>
       </div>
-      <div class="flow__panel" data-flow-panel role="tabpanel">
-        <div class="flow__img" style="background-image:url('assets/img/team-onsite.webp')"></div>
-        <div class="flow__copy">
-          <span class="flow__step">Step 02</span>
-          <h3>Quote and submittals</h3>
-          <p>We do the takeoff and return pricing, lead times and approved alternates, then support submittals through approval.</p>
-          <ul class="checks"><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Itemized quote with trim and fasteners</li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Lead times confirmed in writing</li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Submittal and color sample support</li></ul>
-        </div>
+      <div class="qd__media" aria-hidden="true">
+        <div class="qd__img" data-qd-img style="background-image:url('assets/img/plans.webp')"></div>
+        <div class="qd__img" data-qd-img style="background-image:url('assets/img/team-onsite.webp')"></div>
+        <div class="qd__img" data-qd-img style="background-image:url('assets/img/site-aerial.webp')"></div>
       </div>
-      <div class="flow__panel" data-flow-panel role="tabpanel">
-        <div class="flow__img" style="background-image:url('assets/img/site-aerial.webp')"></div>
-        <div class="flow__copy">
-          <span class="flow__step">Step 03</span>
-          <h3>Delivered to your site</h3>
-          <p>Deliveries are coordinated with your schedule so panels, trim and attachments arrive together and on time.</p>
-          <ul class="checks"><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Delivery windows agreed up front</li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>Complete, checked packages</li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="12.6" opacity=".35"/><path d="M4 7.2l2 2 4-4.4"/></svg>One contact through closeout</li></ul>
-        </div>
-      </div>
-      <div class="flow__progress"><i data-flow-bar></i></div>
     </div>
   </div>
 </section>

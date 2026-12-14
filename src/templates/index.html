@@ -153,33 +153,39 @@
 </section>
 
 <!-- QUOTE TO DELIVERY (pinned) -->
-<section class="sec flow" data-flow>
+<section class="sec qd-sec" id="process">
   <div class="wrap">
-    <div class="flow__head">
-      <div><h2 data-split>From quote to delivery</h2><p class="lede">You stay in the loop from the first drawing to the day the trucks arrive.</p></div>
-      <div class="tabs" role="tablist">
-        <button class="tab is-on" role="tab" data-flow-tab="0">Send Drawings</button>
-        <button class="tab" role="tab" data-flow-tab="1">Quote &amp; Submittals</button>
-        <button class="tab" role="tab" data-flow-tab="2">Delivery</button>
-      </div>
+    <div class="sec-head">
+      <h2 data-split>From quote to delivery</h2>
+      <p class="lede" data-reveal>You stay in the loop from the first drawing to the day the trucks arrive.</p>
     </div>
-    <div class="flow__stage frame">
-      {% for p in [
-        {'img':'plans.webp','step':'Step 01','h':'Send your drawings','p':'Upload plans, elevations or a spec section. The more detail you share, the faster and tighter the quote.','c':['Drawings, DWG and spec sections accepted','Brand and profile matched to the spec','A real specialist reviews every request']},
-        {'img':'team-onsite.webp','step':'Step 02','h':'Quote and submittals','p':'We do the takeoff and return pricing, lead times and approved alternates, then support submittals through approval.','c':['Itemized quote with trim and fasteners','Lead times confirmed in writing','Submittal and color sample support']},
-        {'img':'site-aerial.webp','step':'Step 03','h':'Delivered to your site','p':'Deliveries are coordinated with your schedule so panels, trim and attachments arrive together and on time.','c':['Delivery windows agreed up front','Complete, checked packages','One contact through closeout']}
-      ] %}
-      <div class="flow__panel{% if loop.first %} is-on{% endif %}" data-flow-panel role="tabpanel">
-        <div class="flow__img" style="background-image:url('assets/img/{{ p.img }}')"></div>
-        <div class="flow__copy">
-          <span class="flow__step">{{ p.step }}</span>
-          <h3>{{ p.h }}</h3>
-          <p>{{ p.p }}</p>
-          <ul class="checks">{% for c in p.c %}<li>{{ check() }}{{ c }}</li>{% endfor %}</ul>
+  </div>
+  {% set qd_steps = [
+    {'img':'plans.webp','alt':'Drawings and specifications on a desk','n':'01','h':'Send your drawings','p':'Upload plans, elevations or a spec section. The more detail you share, the faster and tighter the quote.'},
+    {'img':'team-onsite.webp','alt':'Project team reviewing a site','n':'02','h':'Quote and submittals','p':'We do the takeoff and return pricing, lead times and approved alternates, then support submittals through approval.'},
+    {'img':'site-aerial.webp','alt':'Crew on site ready for delivery','n':'03','h':'Delivered to your site','p':'Deliveries are coordinated with your schedule so panels, trim and attachments arrive together and on time.'}
+  ] %}
+  <div class="qd" data-qd>
+    <div class="qd__card">
+      <div class="qd__text">
+        <div class="qd__track" data-qd-track>
+          {% for s in qd_steps %}
+          <div class="qd__step">
+            <div class="qd__copy">
+              <span class="qd__n">{{ s.n }}</span>
+              <h3>{{ s.h }}</h3>
+              <p>{{ s.p }}</p>
+            </div>
+            <img class="qd__mimg" src="assets/img/{{ s.img }}" alt="{{ s.alt }}" loading="lazy">
+          </div>
+          {% endfor %}
         </div>
       </div>
-      {% endfor %}
-      <div class="flow__progress"><i data-flow-bar></i></div>
+      <div class="qd__media" aria-hidden="true">
+        {% for s in qd_steps %}
+        <div class="qd__img" data-qd-img style="background-image:url('assets/img/{{ s.img }}')"></div>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>

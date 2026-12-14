@@ -269,44 +269,32 @@
     });
   }
 
-  /* ---------------- Pinned flow: quote to delivery ---------------- */
-  const flow = $('[data-flow]');
-  if (flow) {
-    const tabs = $$('[data-flow-tab]', flow);
-    const panels = $$('[data-flow-panel]', flow);
-    const bar = $('[data-flow-bar]', flow);
-    let active = 0;
-    const setStep = i => {
-      if (i === active) return;
-      active = i;
-      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', k === i); });
-      panels.forEach((p, k) => p.classList.toggle('is-on', k === i));
-    };
-    let st = null;
-    const desktop = window.matchMedia('(min-width: 1081px)').matches;
-    if (motion && desktop) {
-      /* fit heading + stage inside one viewport while pinned */
-      flow.classList.add('is-pinned');
-      const fit = () => flow.style.setProperty('--fh', $('.flow__head', flow).offsetHeight + 'px');
-      fit(); window.addEventListener('resize', fit);
-      st = ScrollTrigger.create({
-        trigger: flow, start: 'top top', end: '+=' + window.innerHeight * 2.2, pin: true, scrub: true,
-        onUpdate: self => {
-          setStep(Math.min(panels.length - 1, Math.floor(self.progress * panels.length * 0.999)));
-          if (bar) bar.style.transform = `scaleX(${self.progress})`;
+  /* ---------------- Quote to delivery: pinned card, text scrolls, images rise from the bottom ---------------- */
+  const qd = $('[data-qd]');
+  if (qd) {
+    const track = $('[data-qd-track]', qd);
+    const imgs = $$('[data-qd-img]', qd);
+    const card = $('.qd__card', qd);
+    const n = imgs.length;
+    const desktop = window.matchMedia('(min-width: 992px)').matches;
+    if (hasGsap && motion && desktop && n > 1) {
+      qd.classList.add('is-live');
+      const H = () => card.offsetHeight;
+      gsap.set(imgs.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: qd, start: 'top top', end: () => '+=' + (n - 1) * window.innerHeight * 1.15,
+          pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1
         }
       });
-    }
-    tabs.forEach((t, i) => t.addEventListener('click', () => {
-      if (st) {
-        const y = st.start + (st.end - st.start) * ((i + 0.5) / panels.length);
-        lenis ? lenis.scrollTo(y, { duration: 1.2 }) : window.scrollTo({ top: y, behavior: 'smooth' });
-      } else {
-        setStep(i);
-        if (bar) bar.style.transform = `scaleX(${(i + 1) / panels.length})`;
+      tl.to({}, { duration: 0.18 });
+      for (let i = 1; i < n; i++) {
+        tl.to(track, { y: () => -i * H(), duration: 1 }, '>')
+          .fromTo(imgs[i], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, '<');
       }
-    }));
-    if (!st && bar) bar.style.transform = `scaleX(${1 / panels.length})`;
+      tl.to({}, { duration: 0.18 });
+    }
   }
 
   /* ---------------- Markets tabs ---------------- */

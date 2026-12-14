@@ -1109,3 +1109,37 @@ h1 .line, h2 .line { vertical-align: top; }
 .phero .hero__shade { background: linear-gradient(180deg, rgba(12,12,12,.6) 0%, rgba(12,12,12,.1) 35%, rgba(12,12,12,.7) 75%, #0c0c0c 100%); }
 .hero::after, .phero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 28vh; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(12,12,12,0) 0%, rgba(12,12,12,.35) 30%, rgba(12,12,12,.75) 60%, rgba(12,12,12,.94) 82%, #0c0c0c 100%); }
+
+/* ==========================================================================
+   Quote to delivery: pinned white card, text scrolls on the left,
+   images rise from the bottom on the right
+   ========================================================================== */
+.qd-sec { padding-bottom: var(--sec); }
+.qd-sec .sec-head { margin-bottom: 56px; }
+.qd { position: relative; height: 100vh; height: 100svh; padding: 10px; }
+.qd__card { position: relative; height: 100%; background: #fff; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 49.5% 50.5%; color: #111; }
+.qd__text { position: relative; overflow: hidden; height: 100%; }
+.qd__track { will-change: transform; }
+.qd__step { height: calc(100svh - 20px); display: flex; align-items: center; padding: 0 clamp(24px, 3.2vw, 48px); }
+.qd__copy { max-width: 360px; transform: translateY(-6%); }
+.qd__n { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.5px; line-height: 1; color: #dcdcdc; margin-bottom: 14px; }
+.qd__copy h3 { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: -1px; line-height: 1.15; color: #111; margin: 0 0 12px; }
+.qd__copy p { font-size: 15px; line-height: 1.55; color: #6f6f6f; max-width: 330px; }
+.qd__mimg { display: none; }
+.qd__media { position: relative; height: 100%; background: #d9d7d3; }
+.qd__img { position: absolute; inset: 0; background-size: cover; background-position: center; will-change: clip-path; }
+
+/* no pin (tablet, phone, reduced motion): stacked steps */
+.qd:not(.is-live) { height: auto; }
+.qd:not(.is-live) .qd__card { display: block; height: auto; }
+.qd:not(.is-live) .qd__media { display: none; }
+.qd:not(.is-live) .qd__step { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px; }
+.qd:not(.is-live) .qd__step + .qd__step { border-top: 1px solid #ececec; }
+.qd:not(.is-live) .qd__copy { transform: none; }
+.qd:not(.is-live) .qd__mimg { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+@media (max-width: 767px) {
+  .qd { padding: 0 10px; }
+  .qd:not(.is-live) .qd__step { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
+  .qd:not(.is-live) .qd__mimg { order: -1; }
+  .qd__copy h3 { font-size: 24px; }
+}

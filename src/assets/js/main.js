@@ -90,7 +90,7 @@
     if (!motion) return;
     const tl = gsap.timeline({ defaults: { ease } });
     const slide = $('.hero__slide.is-on, [data-hero-img]', hero);
-    if (slide) tl.fromTo(slide, { scale: 1.25, opacity: 0 }, { scale: 1.12, opacity: 1, duration: 2.2, ease: 'power3.out' }, 0);
+    if (slide) tl.fromTo(slide, { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'power2.out' }, 0);
     tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 1.3, stagger: 0.055 }, 0.25)
       .fromTo(ins, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.09 }, 0.6);
     const scroll = $('.hero__scroll', hero);
@@ -131,7 +131,6 @@
     const durOf = i => parseFloat(slides[i].dataset.dur) || 6.5;
     const kenBurns = i => {
       const D = durOf(i);
-      if (motion) gsap.fromTo(slides[i], { scale: 1.08, xPercent: 0 }, { scale: 1.02, xPercent: i % 2 ? 1 : -1, duration: D + 2, ease: 'none' });
       if (dots[i] && motion) gsap.fromTo(dots[i], { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: D, ease: 'none' });
     };
     const schedule = () => setTimeout(() => { if (document.hidden) schedule(); else next(); }, durOf(cur) * 1000);

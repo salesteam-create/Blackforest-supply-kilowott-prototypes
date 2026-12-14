@@ -285,8 +285,12 @@
     let st = null;
     const desktop = window.matchMedia('(min-width: 1081px)').matches;
     if (motion && desktop) {
+      /* fit heading + stage inside one viewport while pinned */
+      flow.classList.add('is-pinned');
+      const fit = () => flow.style.setProperty('--fh', $('.flow__head', flow).offsetHeight + 'px');
+      fit(); window.addEventListener('resize', fit);
       st = ScrollTrigger.create({
-        trigger: flow, start: 'top top+=40', end: '+=' + window.innerHeight * 2.2, pin: true, scrub: true,
+        trigger: flow, start: 'top top', end: '+=' + window.innerHeight * 2.2, pin: true, scrub: true,
         onUpdate: self => {
           setStep(Math.min(panels.length - 1, Math.floor(self.progress * panels.length * 0.999)));
           if (bar) bar.style.transform = `scaleX(${self.progress})`;

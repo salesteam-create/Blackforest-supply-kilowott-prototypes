@@ -1079,3 +1079,9 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
 
 /* Round dot markers site-wide */
 .tag::before, .eyebrow::before, .qa summary .q::before, .proj__label i, .opt span::before { border-radius: 50%; }
+
+/* Pinned "quote to delivery": whole block fits one screen */
+.flow.is-pinned { height: 100vh; height: 100svh; padding: 0; display: flex; align-items: center; }
+.flow.is-pinned > .wrap { width: 100%; padding-top: 61px; }
+.flow.is-pinned .flow__head { margin-bottom: 32px; }
+.flow.is-pinned .flow__stage { height: calc(100svh - 61px - var(--fh, 130px) - 32px - 72px); min-height: 340px; max-height: 640px; }

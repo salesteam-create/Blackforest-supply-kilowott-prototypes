@@ -367,7 +367,7 @@
     });
   });
 
-  /* ---------------- Cursor + magnetic ---------------- */
+  /* ---------------- Cursor ---------------- */
   const cursor = $('.cursor');
   if (cursor && fine && !reduce) {
     const label = $('.cursor__label', cursor);
@@ -387,12 +387,6 @@
     $$('input, textarea, select').forEach(f => { f.addEventListener('mouseenter', () => cursor.classList.add('is-hidden')); f.addEventListener('mouseleave', () => cursor.classList.remove('is-hidden')); });
   }
   if (fine && motion) {
-    $$('[data-magnetic]').forEach(b => {
-      const xTo = gsap.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1, 0.4)' });
-      const yTo = gsap.quickTo(b, 'y', { duration: .6, ease: 'elastic.out(1, 0.4)' });
-      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35); });
-      b.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
-    });
     /* subtle tilt on framed cards */
     $$('.cat, .aud, .spec').forEach(c => {
       const rx = gsap.quickTo(c, 'rotationX', { duration: .8, ease: 'power3' });

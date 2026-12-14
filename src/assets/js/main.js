@@ -228,6 +228,14 @@
     });
   });
 
+  /* Blackforest way card: cursor spotlight */
+  const vsUs = $('[data-vs-us]');
+  if (vsUs && fine) vsUs.addEventListener('pointermove', e => {
+    const r = vsUs.getBoundingClientRect();
+    vsUs.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    vsUs.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
   /* ---------------- Counters ---------------- */
   $$('[data-count]').forEach(el => {
     const to = parseFloat(el.dataset.count);

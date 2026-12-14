@@ -1146,3 +1146,36 @@ h1 .line, h2 .line { vertical-align: top; }
 /* Comparison marks: bare, 3x */
 .vs__card li { gap: 16px; }
 .vs__card li svg { width: 20px; height: 20px; margin-top: 1px; }
+
+/* Blackforest way card: light beam border, ambient glow, drawn ticks, cursor spotlight */
+@property --vs-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.vs__card--us { isolation: isolate; border-color: rgba(184,149,90,.22); transition: border-color .6s var(--ease); }
+.vs__fx { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.vs__fx::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(184,149,90,.08), transparent 45%); }
+.vs__glow { position: absolute; width: 70%; aspect-ratio: 1; top: -35%; right: -25%; border-radius: 50%; background: radial-gradient(circle, rgba(207,176,124,.22), rgba(184,149,90,0) 65%); filter: blur(10px); opacity: 0; transition: opacity 1.6s var(--ease); animation: vsDrift 14s ease-in-out infinite alternate; }
+.vs__fx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(207,176,124,.10), transparent 70%); opacity: 0; transition: opacity .5s var(--ease); }
+.vs__card--us:hover .vs__fx::after { opacity: 1; }
+.vs__beam { position: absolute; inset: -2px; padding: 2px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--vs-a), transparent 0deg 250deg, rgba(207,176,124,.0) 255deg, rgba(207,176,124,.85) 330deg, #f3e3c2 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity 1.4s var(--ease); animation: vsSpin 7s linear infinite; }
+.vs.is-in .vs__beam { opacity: 1; transition-delay: .4s; }
+.vs.is-in .vs__glow { opacity: 1; transition-delay: .3s; }
+@keyframes vsSpin { to { --vs-a: 360deg; } }
+@keyframes vsDrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-40%, 55%) scale(1.25); } }
+
+.js .vs__card--us li { opacity: 0; transform: translateX(-10px); }
+.js .vs.is-in .vs__card--us li { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform 1s var(--ease); transition-delay: calc(.45s + var(--k) * .12s); }
+.vs__card--us li svg path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.vs.is-in .vs__card--us li svg path { stroke-dashoffset: 0; transition: stroke-dashoffset .7s cubic-bezier(.65,0,.35,1) calc(.6s + var(--k) * .12s); }
+.vs__card--us li svg { filter: drop-shadow(0 0 0 rgba(207,176,124,0)); }
+.vs.is-in .vs__card--us li svg { animation: vsTickGlow 1.6s ease-out both; animation-delay: calc(1s + var(--k) * .12s); }
+@keyframes vsTickGlow { 0% { filter: drop-shadow(0 0 0 rgba(207,176,124,0)); } 30% { filter: drop-shadow(0 0 6px rgba(207,176,124,.9)); } 100% { filter: drop-shadow(0 0 0 rgba(207,176,124,0)); } }
+.vs__card--us li { transition: color .3s; }
+.vs__card--us li:hover { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vs__beam, .vs__glow, .vs.is-in .vs__card--us li svg { animation: none; }
+  .vs__card--us li svg path { stroke-dashoffset: 0; }
+  .js .vs__card--us li { opacity: 1; transform: none; }
+}

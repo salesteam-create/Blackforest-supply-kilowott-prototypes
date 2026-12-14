@@ -268,7 +268,7 @@ html.no-loader .loader { display: none; }
 .cat:hover .cat__body p { color: var(--text-2); }
 .cat__brands { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 .chip { font-size: 11px; padding: 4px 8px; border: 1px solid var(--line-2); color: var(--text-2); white-space: nowrap; }
-.cat__go { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.cat__go { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 0; font-size: 12px; color: var(--muted); }
 .cat__go svg { transition: transform .5s var(--ease); }
 .cat:hover .cat__go { color: var(--text); }
 .cat:hover .cat__go svg { transform: translateX(4px) rotate(-45deg); }
@@ -906,10 +906,10 @@ body:not(.hdr-hidden) .subnav { top: 61px; }
 
 /* Card action row ("Specs, downloads and quote") slides up from the bottom on hover (pointer devices only) */
 @media (hover: hover) and (pointer: fine) {
-  .cat__go { max-height: 0; margin-top: 0; padding-top: 0; border-top-color: transparent; opacity: 0; transform: translateY(14px); overflow: hidden;
-    transition: max-height .6s var(--ease), margin-top .6s var(--ease), padding-top .6s var(--ease), opacity .4s var(--ease), transform .6s var(--ease), border-color .6s var(--ease), color .3s; }
-  .cat:hover .cat__go, .cat:focus-visible .cat__go { max-height: 64px; margin-top: 18px; padding-top: 14px; border-top-color: var(--line); opacity: 1; transform: none; transition-delay: .05s; }
+  .cat__go { max-height: 0; margin-top: 0; padding-top: 0; opacity: 0; transform: translateY(14px); overflow: hidden;
+    transition: max-height .6s var(--ease), margin-top .6s var(--ease), padding-top .6s var(--ease), opacity .4s var(--ease), transform .6s var(--ease), color .3s; }
+  .cat:hover .cat__go, .cat:focus-visible .cat__go { max-height: 64px; margin-top: 18px; padding-top: 14px; opacity: 1; transform: none; transition-delay: .05s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cat__go { max-height: none !important; margin-top: 18px !important; padding-top: 14px !important; opacity: 1 !important; transform: none !important; border-top-color: var(--line) !important; }
+  .cat__go { max-height: none !important; margin-top: 18px !important; padding-top: 14px !important; opacity: 1 !important; transform: none !important; }
 }

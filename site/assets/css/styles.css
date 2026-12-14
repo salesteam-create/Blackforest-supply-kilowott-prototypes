@@ -1100,3 +1100,4 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
 .line > span { vertical-align: top; }
 h1 { line-height: 1; }
 h1 .line, h2 .line { vertical-align: top; }
+.cat__go { padding-right: 8px; padding-bottom: 4px; }

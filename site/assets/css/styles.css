@@ -78,7 +78,7 @@ h1 { font-size: var(--h1); line-height: 1.05; letter-spacing: -4px; }
 h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -1.5px; }
 h3 { font-size: var(--h4); line-height: 1.56; letter-spacing: -.5px; }
 p { margin: 0; }
-em.bang, .bang { font-style: normal; color: var(--accent); display: inline-block; transform: skewX(-12deg); margin-left: 0.01em; font-weight: 500; }
+em.bang, .bang { font-style: normal; color: var(--accent); display: inline-block; transform: none; margin-left: 0.02em; font-weight: 500; }
 
 .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 .sec { padding: var(--sec) 0; position: relative; }

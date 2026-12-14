@@ -7,6 +7,9 @@
 @font-face { font-family: "Uncut Sans"; src: url("../fonts/uncut-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Uncut Sans"; src: url("../fonts/uncut-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Uncut Sans"; src: url("../fonts/uncut-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
@@ -28,6 +31,7 @@
   --white: #fdfbfa;
 
   --font: "Uncut Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -920,3 +924,15 @@ body:not(.hdr-hidden) .subnav { top: 61px; }
 .seg button { border-radius: 999px; }
 .hero__dots button { border-radius: 2px; }
 .btn::before, .tab::before { border-radius: inherit; }
+
+/* Typeface split: Geist for headings and interface text, Uncut Sans for body copy */
+h1, h2, h3, h4, h5, h6,
+.btn, .link-u, .nav, .mega b, .hdr__phone, .brand span, .mnav a,
+.tag, .eyebrow, .chip, .tab, .mkts__btn, .opt span, .seg button, .subnav a, .crumbs,
+.trust p, .marquee__item, .hero__card dt, .hero__card dl div,
+.srow__val, .stats__head h2, .proc__n, .flow__step, .mkts__cap b,
+.cat__body h3, .cat__go, .fq legend, .fres__head b, .fres__item b,
+.qa summary, .bmark b, .aud__who b, .proj__label, .proj h3,
+.ptable th, .ptable td:first-child, .ptable .q button, .bro b, .dl b, .spec .tag,
+.pillar__b span, .value span, .mission, .band p.big, .ftr h4,
+.f label, .f .lbl, .file, .cap__row b, .ok h3, .solo__big, .ftr__giant { font-family: var(--display); }

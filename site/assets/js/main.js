@@ -271,7 +271,9 @@
   });
 
   /* Primary buttons: wrap the label, drive the hover-in and hover-out states */
-  $$('.btn--light').forEach(btn => {
+  const ARR = '<span class="arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span>';
+  $$('.btn--light, .btn--ghost, .btn--accent').forEach(btn => {
+    if (!$('.arr', btn)) btn.insertAdjacentHTML('beforeend', ARR);
     const t = document.createElement('span'); t.className = 'btn__t';
     Array.from(btn.childNodes).forEach(n => { if (!(n.nodeType === 1 && n.classList.contains('arr'))) t.appendChild(n); });
     btn.prepend(t);
@@ -417,25 +419,6 @@
     });
   });
 
-  /* ---------------- Cursor ---------------- */
-  const cursor = $('.cursor');
-  if (cursor && fine && !reduce) {
-    const label = $('.cursor__label', cursor);
-    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-    window.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
-    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
-    loop();
-    document.addEventListener('mouseover', e => {
-      const t = e.target.closest('a, button, label.opt, summary, [data-cursor]');
-      cursor.classList.toggle('is-link', !!t && !t.matches('input, textarea, select'));
-      const c = e.target.closest('[data-cursor]');
-      cursor.classList.toggle('has-label', !!c);
-      if (c) label.textContent = c.dataset.cursor;
-    });
-    document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
-    document.addEventListener('mouseenter', () => cursor.classList.remove('is-hidden'));
-    $$('input, textarea, select').forEach(f => { f.addEventListener('mouseenter', () => cursor.classList.add('is-hidden')); f.addEventListener('mouseleave', () => cursor.classList.remove('is-hidden')); });
-  }
   if (fine && motion) {
     /* subtle tilt on framed cards */
     $$('.cat, .aud, .spec').forEach(c => {

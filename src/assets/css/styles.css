@@ -164,13 +164,6 @@ a.frame:hover::after, .frame.is-hot::after, button.frame:hover::after { inset: -
 html.no-loader .loader { display: none; }
 
 /* ---------- Cursor ---------- */
-.cursor { position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; mix-blend-mode: difference; }
-.cursor__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; transition: transform .45s var(--ease), opacity .3s; }
-.cursor.is-link .cursor__dot { transform: scale(5.5); }
-.cursor.is-hidden .cursor__dot { opacity: 0; }
-.cursor__label { position: absolute; left: 16px; top: 10px; font-family: var(--mono); font-size: 10px; color: #fff; text-transform: uppercase; letter-spacing: .08em; opacity: 0; white-space: nowrap; transition: opacity .3s; }
-.cursor.has-label .cursor__label { opacity: 1; }
-@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
 /* ---------- Header / nav ---------- */
 .hdr { position: fixed; inset: 0 0 auto; z-index: 100; transition: transform .6s var(--ease), background .4s, border-color .4s; border-bottom: 1px solid transparent; }
@@ -904,7 +897,7 @@ body:not(.hdr-hidden) .subnav { top: 61px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .js [data-reveal], .js [data-stagger] > *, .js [data-clip] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  .grain, .cursor { display: none; }
+  .grain { display: none; }
   .hero__slide { transform: none; }
 }
 
@@ -1229,4 +1222,26 @@ h1 .line, h2 .line { vertical-align: top; }
 @media (prefers-reduced-motion: reduce) {
   .btn--light::before, .btn--light .btn__t, .btn--light .arr { transition: none; }
   .btn--light.is-leave .btn__t { animation: none; }
+}
+
+/* Secondary (ghost) and accent buttons: same hover animation as primary; rest state stays outlined */
+.btn--ghost, .btn--accent { justify-content: center; padding: 0 34px; transition: background-color .25s ease .2s, color .3s ease .15s, border-color .3s ease .15s; }
+.btn--ghost::before, .btn--accent::before { inset: auto; left: 50%; top: 100%; width: 150%; aspect-ratio: 1; height: auto; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%) scale(0); transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
+.btn--ghost:hover::before, .btn--accent:hover::before { transform: translate(-50%, -50%) scale(0); }
+.btn--ghost:hover { color: var(--text); }
+.btn--accent::before { background: var(--white); }
+.btn--ghost .btn__t, .btn--accent .btn__t { display: inline-block; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.btn--ghost .arr, .btn--accent .arr { position: absolute; right: 20px; top: 50%; margin-top: -8px; opacity: 0; transform: translateX(-8px); transition: opacity .2s ease .15s, transform .4s var(--ease) .1s; }
+.btn--ghost .arr svg, .btn--ghost:hover .arr svg:first-child, .btn--accent .arr svg, .btn--accent:hover .arr svg:first-child { transform: none; transition: none; }
+.btn--ghost .arr svg + svg, .btn--accent .arr svg + svg { display: none; }
+.btn--ghost.is-hov, .btn--ghost:focus-visible { background-color: rgba(184, 149, 90, .28); border-color: var(--accent); color: #121211; transition-delay: 0s; }
+.btn--accent.is-hov, .btn--accent:focus-visible { background-color: #e6c99a; color: #121211; transition-delay: 0s; }
+.btn--ghost.is-hov::before, .btn--ghost:focus-visible::before, .btn--accent.is-hov::before, .btn--accent:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+.btn--ghost.is-hov .btn__t, .btn--ghost:focus-visible .btn__t, .btn--accent.is-hov .btn__t, .btn--accent:focus-visible .btn__t { transform: translateX(-14px); }
+.btn--ghost.is-hov .arr, .btn--ghost:focus-visible .arr, .btn--accent.is-hov .arr, .btn--accent:focus-visible .arr { opacity: 1; transform: none; transition: opacity .25s ease .12s, transform .45s var(--ease) .12s; }
+.btn--ghost.is-leave .btn__t, .btn--accent.is-leave .btn__t { animation: btnTxtOut .6s ease both; }
+.btn--ghost.is-leave .arr, .btn--accent.is-leave .arr { transition: opacity .2s ease .25s, transform .3s ease .25s; }
+@media (prefers-reduced-motion: reduce) {
+  .btn--ghost::before, .btn--ghost .btn__t, .btn--ghost .arr, .btn--accent::before, .btn--accent .btn__t, .btn--accent .arr { transition: none; }
+  .btn--ghost.is-leave .btn__t, .btn--accent.is-leave .btn__t { animation: none; }
 }

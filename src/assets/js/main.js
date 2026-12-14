@@ -407,11 +407,15 @@
     }
   }
 
-  /* ---------------- Markets tabs ---------------- */
+  /* ---------------- Markets tabs (auto-advancing index) ---------------- */
   $$('[data-markets]').forEach(root => {
     const btns = $$('[data-mkt]', root);
     const panes = $$('[data-mkt-pane]', root);
-    let cur = 0, timer;
+    const list = $('.mkts__list', root);
+    const DUR = 6000;
+    let cur = 0, timer = null, inView = false, hovering = false, left = DUR, started = 0;
+    if (list) list.style.setProperty('--mdur', DUR / 1000 + 's');
+    const restartBar = b => { const p = $('.mrow__p', b); if (!p) return; p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; };
     const go = i => {
       if (i === cur) return;
       panes[cur].classList.remove('is-on');
@@ -421,10 +425,22 @@
       cur = i;
       panes[i].classList.add('is-on');
       btns.forEach((b, k) => b.classList.toggle('is-on', k === i));
+      restartBar(btns[i]);
     };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const run = ms => { stop(); started = performance.now(); left = ms; timer = setTimeout(() => { go((cur + 1) % btns.length); run(DUR); }, ms); };
+    const pause = () => { if (!timer) return; left = Math.max(0, left - (performance.now() - started)); stop(); list && list.classList.add('is-paused'); };
+    const resume = () => { if (reduce || !inView || hovering || timer) return; list && list.classList.remove('is-paused'); run(left); };
+    if (reduce) { list && list.classList.add('is-static'); }
+    else {
+      list && list.classList.add('is-paused');
+      new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; inView ? resume() : pause(); }), { threshold: 0.35 }).observe(root);
+      root.addEventListener('mouseenter', () => { hovering = true; pause(); });
+      root.addEventListener('mouseleave', () => { hovering = false; resume(); });
+    }
     btns.forEach((b, i) => {
-      b.addEventListener('click', () => { go(i); clearInterval(timer); });
-      if (fine) b.addEventListener('mouseenter', () => { go(i); clearInterval(timer); });
+      b.addEventListener('click', () => { go(i); left = DUR; if (!hovering) { stop(); resume(); } else list && list.classList.add('is-paused'); });
+      if (fine) b.addEventListener('mouseenter', () => { if (i !== cur) { go(i); left = DUR; list && list.classList.add('is-paused'); } });
     });
   });
 

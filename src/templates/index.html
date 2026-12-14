@@ -68,7 +68,7 @@
   <div class="fx-bg" aria-hidden="true">
     <i class="fx-orb fx-orb--1"></i><i class="fx-orb fx-orb--2"></i><i class="fx-orb fx-orb--3"></i>
     <div class="fx-grid"></div>
-    <div class="fx-scan"></div>
+    
   </div>
   <div class="wrap">
     <div class="sec-head sec-head--center fx-head">
@@ -86,13 +86,13 @@
           <li><button type="button" data-goto="1"><span>02</span>Location<i></i></button></li>
           <li><button type="button" data-goto="2"><span>03</span>Priorities<i></i></button></li>
         </ol>
-        <span class="fx__step" data-fstep>Step 01 / 03</span>
+        
       </div>
 
       <div class="fx__body">
         <form class="fx__q" onsubmit="return false">
           <fieldset class="fx__s is-on" data-s="0">
-            <legend><span class="fx__k">Step 01</span>What are you building?</legend>
+            <legend>What are you building?</legend>
             <p class="fx__hint">Pick one</p>
             <div class="fx__opts">
               {% for v,l in [('commercial','Commercial'),('industrial','Industrial or warehouse'),('metal','Metal building'),('datacenter','Data center'),('institutional','Institutional'),('agricultural','Agricultural'),('retrofit','Re-roof or re-clad')] %}
@@ -101,7 +101,7 @@
             </div>
           </fieldset>
           <fieldset class="fx__s" data-s="1">
-            <legend><span class="fx__k">Step 02</span>Where on the building?</legend>
+            <legend>Where on the building?</legend>
             <p class="fx__hint">Pick any that apply</p>
             <div class="fx__opts">
               {% for v,l in [('roof','Roof'),('wall','Walls and facade'),('openings','Openings and ventilation'),('edges','Edges, eaves and overhangs')] %}
@@ -110,7 +110,7 @@
             </div>
           </fieldset>
           <fieldset class="fx__s" data-s="2">
-            <legend><span class="fx__k">Step 03</span>What matters most?</legend>
+            <legend>What matters most?</legend>
             <p class="fx__hint">Pick any that apply</p>
             <div class="fx__opts">
               {% for v,l in [('thermal','Thermal performance'),('look','Architectural look'),('speed','Speed and budget'),('weather','Weather and water'),('snow','Snow and rooftop safety'),('air','Airflow and screening')] %}

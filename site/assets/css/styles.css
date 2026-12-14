@@ -1067,3 +1067,6 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
   .fx-orb, .fx-scan, .fx__live, .fx__radar i { animation: none !important; }
   .fx-scan { display: none; }
 }
+.fx__bar { grid-template-columns: auto 1fr; }
+.fx__prog { justify-self: end; }
+@media (max-width: 991px) { .fx__prog { justify-self: stretch; } }

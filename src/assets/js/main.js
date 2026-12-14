@@ -431,7 +431,7 @@
       cur = Math.max(0, Math.min(steps.length - 1, i));
       steps.forEach((s, k) => s.classList.toggle('is-on', k === cur));
       prog.forEach((b, k) => { b.classList.toggle('is-on', k === cur); b.classList.toggle('is-done', k !== cur && answered(k)); });
-      stepLbl.textContent = 'Step 0' + (cur + 1) + ' / 0' + steps.length;
+      if (stepLbl) stepLbl.textContent = 'Step 0' + (cur + 1) + ' / 0' + steps.length;
       prev.disabled = cur === 0;
       nextLbl.textContent = cur === steps.length - 1 ? 'See my matches' : 'Next';
       if (motion && from !== steps[cur]) {

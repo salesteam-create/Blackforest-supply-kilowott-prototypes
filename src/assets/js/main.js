@@ -270,6 +270,22 @@
     });
   });
 
+  /* Primary buttons: wrap the label, drive the hover-in and hover-out states */
+  $$('.btn--light').forEach(btn => {
+    const t = document.createElement('span'); t.className = 'btn__t';
+    Array.from(btn.childNodes).forEach(n => { if (!(n.nodeType === 1 && n.classList.contains('arr'))) t.appendChild(n); });
+    btn.prepend(t);
+    if (t.lastChild && t.lastChild.nodeType === 3) t.lastChild.textContent = t.lastChild.textContent.replace(/\s+$/, '');
+    if (t.firstChild && t.firstChild.nodeType === 3) t.firstChild.textContent = t.firstChild.textContent.replace(/^\s+/, '');
+    let timer;
+    btn.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); btn.classList.remove('is-leave'); btn.classList.add('is-hov'); });
+    btn.addEventListener('pointerleave', e => {
+      if (!btn.classList.contains('is-hov')) return;
+      btn.classList.remove('is-hov'); btn.classList.add('is-leave');
+      clearTimeout(timer); timer = setTimeout(() => btn.classList.remove('is-leave'), 650);
+    });
+  });
+
   /* ---------------- Counters ---------------- */
   $$('[data-count]').forEach(el => {
     const to = parseFloat(el.dataset.count);

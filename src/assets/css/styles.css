@@ -1209,3 +1209,24 @@ h1 .line, h2 .line { vertical-align: top; }
 .f textarea { border-radius: 24px; padding: 16px 22px; }
 .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--accent); }
 .file { border-radius: 999px; padding-left: 22px; padding-right: 22px; }
+
+/* Primary button: circle fill from the bottom, text slides left, arrow appears */
+.btn--light { justify-content: center; padding: 0 34px; background: var(--white); color: #121211; transition: background-color .25s ease .2s; }
+.btn--light::before { inset: auto; left: 50%; top: 100%; width: 150%; aspect-ratio: 1; height: auto; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%) scale(0); transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
+.btn--light:hover::before { transform: translate(-50%, -50%) scale(0); }
+.btn--light:hover { color: #121211; }
+.btn--light .btn__t { display: inline-block; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.btn--light .arr { position: absolute; right: 20px; top: 50%; margin-top: -8px; opacity: 0; transform: translateX(-8px); transition: opacity .2s ease .15s, transform .4s var(--ease) .1s; }
+.btn--light .arr svg, .btn--light:hover .arr svg:first-child { transform: none; transition: none; }
+.btn--light .arr svg + svg { display: none; }
+.btn--light.is-hov, .btn--light:focus-visible { background-color: #eadfcc; transition-delay: 0s; }
+.btn--light.is-hov::before, .btn--light:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+.btn--light.is-hov .btn__t, .btn--light:focus-visible .btn__t { transform: translateX(-14px); }
+.btn--light.is-hov .arr, .btn--light:focus-visible .arr { opacity: 1; transform: none; transition: opacity .25s ease .12s, transform .45s var(--ease) .12s; }
+.btn--light.is-leave .btn__t { animation: btnTxtOut .6s ease both; }
+.btn--light.is-leave .arr { transition: opacity .2s ease .25s, transform .3s ease .25s; }
+@keyframes btnTxtOut { 0% { opacity: 1; } 12% { opacity: 0; } 62% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn--light::before, .btn--light .btn__t, .btn--light .arr { transition: none; }
+  .btn--light.is-leave .btn__t { animation: none; }
+}

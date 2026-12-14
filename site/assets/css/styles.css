@@ -1188,3 +1188,24 @@ h1 .line, h2 .line { vertical-align: top; }
 /* Scroll highlight text */
 .band p.big.is-hl, .band p.big.is-hl span { color: var(--text); }
 .hl-w { will-change: opacity; }
+
+/* Markets: image runs to the right, top and bottom edges, like Quote to delivery */
+#markets .mkts__stage::after { display: none; }
+#markets .mkts__stage { border-radius: 0; }
+@media (min-width: 1081px) {
+  #markets .mkts { align-items: center; }
+  #markets .mkts__stage { align-self: stretch; min-height: 100vh; min-height: 100svh; margin: calc(-1 * var(--sec)) calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)) calc(-1 * var(--sec)) 0; }
+  #markets .mkts__cap { padding: 56px; }
+}
+@media (max-width: 1080px) {
+  #markets { padding-bottom: 0; }
+  #markets .mkts__stage { margin: 40px calc(-1 * var(--gutter)) 0; }
+}
+
+/* Form fields: fully rounded pills, matching the buttons */
+.f input, .f select { border-radius: 999px; padding-left: 22px; padding-right: 22px; }
+.f input, .f select, .f textarea { border: 1px solid var(--line); }
+.f select { padding-right: 44px; background-position: right 22px center; }
+.f textarea { border-radius: 24px; padding: 16px 22px; }
+.f input:focus, .f select:focus, .f textarea:focus { border-color: var(--accent); }
+.file { border-radius: 999px; padding-left: 22px; padding-right: 22px; }

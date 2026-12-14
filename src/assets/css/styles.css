@@ -945,3 +945,9 @@ h1, h2, h3, h4, h5, h6,
 .f input, .f select { height: 48px; }
 @media (max-width: 767px) { .tab, .mkts__btn { height: 44px; } }
 .opt span { padding: 10px 16px; max-height: 48px; }
+
+/* Finder capsules: no dot marker; even spacing under each question */
+.opt span::before { content: none; }
+.opt span { gap: 0; }
+.fq legend { float: left; }
+.fq .opts { clear: both; }

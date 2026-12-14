@@ -1076,3 +1076,6 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
 .tab, .mkts__btn, .fx__o span, .fx__back { height: 44px; }
 .opt span { height: 44px; padding: 0 16px; display: inline-flex; align-items: center; }
 .seg button { height: 38px; }
+
+/* Round dot markers site-wide */
+.tag::before, .eyebrow::before, .qa summary .q::before, .proj__label i, .opt span::before { border-radius: 50%; }

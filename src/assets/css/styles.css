@@ -1085,3 +1085,13 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
 .flow.is-pinned > .wrap { width: 100%; padding-top: 61px; }
 .flow.is-pinned .flow__head { margin-bottom: 32px; }
 .flow.is-pinned .flow__stage { height: calc(100svh - 61px - var(--fh, 130px) - 32px - 72px); min-height: 340px; max-height: 640px; }
+
+/* Quote-to-delivery: images dissolve into each other (no black wipe) */
+.flow__panel { visibility: visible; z-index: 1; pointer-events: none; }
+.flow__panel.is-on { z-index: 2; pointer-events: auto; }
+.flow__img { clip-path: none !important; opacity: 0; transform: scale(1.06); transition: opacity 0s 1.2s, transform 0s 1.2s; }
+.flow__panel.is-on .flow__img { opacity: 1; transform: scale(1); transition: opacity 1.2s cubic-bezier(.4,0,.2,1), transform 2.4s var(--ease); }
+.flow__panel::before { transition: opacity 0s 1.2s; }
+.flow__panel.is-on::before { opacity: 1; transition: opacity .6s; }
+.flow__panel:not(.is-on) .flow__copy > * { transition: opacity .3s, transform .3s; }
+@media (prefers-reduced-motion: reduce) { .flow__panel.is-on .flow__img { transform: none; } }

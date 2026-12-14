@@ -64,46 +64,76 @@
 </section>
 
 <!-- SMART PRODUCT & SOLUTION FINDER -->
-<section class="sec finder" id="finder">
-  <div class="wrap finder__grid">
-    <div class="finder__intro">
+<section class="sec fx-sec" id="finder">
+  <div class="fx-bg" aria-hidden="true">
+    <i class="fx-orb fx-orb--1"></i><i class="fx-orb fx-orb--2"></i><i class="fx-orb fx-orb--3"></i>
+    <div class="fx-grid"></div>
+    <div class="fx-scan"></div>
+  </div>
+  <div class="wrap">
+    <div class="sec-head sec-head--center fx-head">
       <span class="eyebrow" data-reveal>Smart Product &amp; Solution Finder</span>
       <h2 data-split>Start with the project<em class="bang">.</em> Not the catalog.</h2>
-      <p class="lede" data-reveal>Answer three quick questions and see which systems and brands fit. Then send the shortlist to a specialist with one click.</p>
-      <ol class="finder__steps" data-stagger>
-        <li><b>01</b>Tell us the project type</li>
-        <li><b>02</b>Pick where on the building</li>
-        <li><b>03</b>Choose what matters most</li>
-      </ol>
+      <p class="lede" data-reveal>Three quick answers. A live shortlist of the systems and brands that fit, ready to send to a specialist.</p>
     </div>
-    <div class="finder__app frame" data-reveal data-finder>
-      <form onsubmit="return false">
-        <fieldset class="fq"><legend>Project type <span>01 / 03</span></legend>
-          <div class="opts">
-            {% for v,l in [('commercial','Commercial'),('industrial','Industrial or warehouse'),('metal','Metal building'),('datacenter','Data center'),('institutional','Institutional'),('agricultural','Agricultural'),('retrofit','Re-roof or re-clad')] %}
-            <label class="opt"><input type="radio" name="type" value="{{ v }}"><span>{{ l }}</span></label>
-            {% endfor %}
+
+    <div class="fx frame" data-reveal data-finder>
+      <div class="fx__glow" aria-hidden="true"></div>
+      <div class="fx__bar">
+        <span class="fx__id"><i class="fx__live"></i>Solution Finder</span>
+        <ol class="fx__prog" aria-label="Progress">
+          <li><button type="button" data-goto="0" class="is-on"><span>01</span>Project type<i></i></button></li>
+          <li><button type="button" data-goto="1"><span>02</span>Location<i></i></button></li>
+          <li><button type="button" data-goto="2"><span>03</span>Priorities<i></i></button></li>
+        </ol>
+        <span class="fx__step" data-fstep>Step 01 / 03</span>
+      </div>
+
+      <div class="fx__body">
+        <form class="fx__q" onsubmit="return false">
+          <fieldset class="fx__s is-on" data-s="0">
+            <legend><span class="fx__k">Step 01</span>What are you building?</legend>
+            <p class="fx__hint">Pick one</p>
+            <div class="fx__opts">
+              {% for v,l in [('commercial','Commercial'),('industrial','Industrial or warehouse'),('metal','Metal building'),('datacenter','Data center'),('institutional','Institutional'),('agricultural','Agricultural'),('retrofit','Re-roof or re-clad')] %}
+              <label class="fx__o"><input type="radio" name="type" value="{{ v }}"><span>{{ l }}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <fieldset class="fx__s" data-s="1">
+            <legend><span class="fx__k">Step 02</span>Where on the building?</legend>
+            <p class="fx__hint">Pick any that apply</p>
+            <div class="fx__opts">
+              {% for v,l in [('roof','Roof'),('wall','Walls and facade'),('openings','Openings and ventilation'),('edges','Edges, eaves and overhangs')] %}
+              <label class="fx__o"><input type="checkbox" name="area" value="{{ v }}"><span>{{ l }}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <fieldset class="fx__s" data-s="2">
+            <legend><span class="fx__k">Step 03</span>What matters most?</legend>
+            <p class="fx__hint">Pick any that apply</p>
+            <div class="fx__opts">
+              {% for v,l in [('thermal','Thermal performance'),('look','Architectural look'),('speed','Speed and budget'),('weather','Weather and water'),('snow','Snow and rooftop safety'),('air','Airflow and screening')] %}
+              <label class="fx__o"><input type="checkbox" name="need" value="{{ v }}"><span>{{ l }}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <div class="fx__nav">
+            <button type="button" class="fx__back" data-fprev>Back</button>
+            <button type="button" class="btn btn--light" data-fnext><span data-fnl>Next</span> {{ arrow() }}</button>
           </div>
-        </fieldset>
-        <fieldset class="fq"><legend>Where on the building <span>02 / 03</span></legend>
-          <div class="opts">
-            {% for v,l in [('roof','Roof'),('wall','Walls and facade'),('openings','Openings and ventilation'),('edges','Edges, eaves and overhangs')] %}
-            <label class="opt"><input type="checkbox" name="area" value="{{ v }}"><span>{{ l }}</span></label>
-            {% endfor %}
+        </form>
+
+        <aside class="fx__out" aria-live="polite">
+          <div class="fx__outhead"><b>Live match</b><span data-fcount>0 systems</span></div>
+          <div class="fx__list" data-flist>
+            <div class="fx__idle"><span class="fx__radar"><i></i><i></i><i></i></span><p>Awaiting your answers</p></div>
           </div>
-        </fieldset>
-        <fieldset class="fq"><legend>What matters most <span>03 / 03</span></legend>
-          <div class="opts">
-            {% for v,l in [('thermal','Thermal performance'),('look','Architectural look'),('speed','Speed and budget'),('weather','Weather and water'),('snow','Snow and rooftop safety'),('air','Airflow and screening')] %}
-            <label class="opt"><input type="checkbox" name="need" value="{{ v }}"><span>{{ l }}</span></label>
-            {% endfor %}
+          <div class="fx__actions">
+            <a class="btn btn--light" href="contact.html" data-fquote>Send shortlist for a quote {{ arrow() }}</a>
+            <a class="link-u" href="contact.html#book">Talk to a specialist</a>
           </div>
-        </fieldset>
-      </form>
-      <div class="fres">
-        <div class="fres__head"><b>Systems that fit</b><span class="fres__count" data-fcount>0 matches</span></div>
-        <div class="fres__list" data-flist><p class="fres__empty">Pick where on the building to see matching systems.</p></div>
-        <div class="fres__actions"><a class="btn btn--light" href="contact.html" data-fquote>Send this shortlist for a quote {{ arrow() }}</a><a class="btn btn--ghost" href="contact.html#book">Talk to a specialist</a></div>
+        </aside>
       </div>
       <script type="application/json" data-frules>{{ finder_rules | tojson }}</script>
     </div>

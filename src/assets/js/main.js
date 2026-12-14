@@ -407,22 +407,61 @@
     map.forEach((a, id) => { const s = document.getElementById(id); s && sio.observe(s); });
   }
 
-  /* ---------------- Smart Product & Solution Finder ---------------- */
+  /* ---------------- Smart Product & Solution Finder (stepped console) ---------------- */
   const finder = $('[data-finder]');
   if (finder) {
     const rules = JSON.parse($('[data-frules]', finder).textContent);
     const list = $('[data-flist]', finder);
     const count = $('[data-fcount]', finder);
     const quote = $('[data-fquote]', finder);
+    const out = $('.fx__out', finder);
+    const steps = $$('.fx__s', finder);
+    const prog = $$('[data-goto]', finder);
+    const stepLbl = $('[data-fstep]', finder);
+    const prev = $('[data-fprev]', finder);
+    const next = $('[data-fnext]', finder);
+    const nextLbl = $('[data-fnl]', finder);
+    const idle = list.innerHTML;
     const labels = {};
     $$('input', finder).forEach(i => { labels[i.value] = i.nextElementSibling.textContent; });
+    let cur = 0;
+    const answered = i => !!$('input:checked', steps[i]);
+    const show = (i, dir = 1) => {
+      const from = steps[cur];
+      cur = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach((s, k) => s.classList.toggle('is-on', k === cur));
+      prog.forEach((b, k) => { b.classList.toggle('is-on', k === cur); b.classList.toggle('is-done', k !== cur && answered(k)); });
+      stepLbl.textContent = 'Step 0' + (cur + 1) + ' / 0' + steps.length;
+      prev.disabled = cur === 0;
+      nextLbl.textContent = cur === steps.length - 1 ? 'See my matches' : 'Next';
+      if (motion && from !== steps[cur]) {
+        const s = steps[cur];
+        gsap.fromTo($('legend', s), { y: 24 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease });
+        gsap.fromTo($('.fx__hint', s), { opacity: 0 }, { opacity: 1, duration: .6, delay: .1 });
+        gsap.fromTo($$('.fx__o', s), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease, stagger: .035, delay: .12 });
+      }
+    };
+    prog.forEach(b => b.addEventListener('click', () => show(+b.dataset.goto, +b.dataset.goto >= cur ? 1 : -1)));
+    prev.addEventListener('click', () => show(cur - 1, -1));
+    next.addEventListener('click', () => {
+      if (cur < steps.length - 1) { show(cur + 1, 1); return; }
+      out.classList.remove('is-ping'); void out.offsetWidth; out.classList.add('is-ping');
+      if (window.innerWidth < 992) out.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+    });
+    /* cursor-following glow */
+    if (fine) finder.addEventListener('mousemove', e => {
+      const r = finder.getBoundingClientRect();
+      finder.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      finder.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
     const update = () => {
       const type = ($('input[name=type]:checked', finder) || {}).value;
       const areas = $$('input[name=area]:checked', finder).map(i => i.value);
       const needs = $$('input[name=need]:checked', finder).map(i => i.value);
+      prog.forEach((b, k) => b.classList.toggle('is-done', k !== cur && answered(k)));
       if (!type && !areas.length && !needs.length) {
-        list.innerHTML = '<p class="fres__empty">Pick where on the building to see matching systems.</p>';
-        count.textContent = '0 matches'; quote.href = 'contact.html'; return;
+        list.innerHTML = idle; count.textContent = '0 systems'; quote.href = 'contact.html'; return;
       }
       const max = (type ? 1 : 0) + areas.length * 3 + needs.length * 2;
       const res = Object.entries(rules).map(([slug, r]) => {
@@ -434,22 +473,30 @@
         const typeOk = !type || r.type.includes(type);
         return { slug, r, s, ok: areaOk && typeOk && s > 0 };
       }).filter(x => x.ok).sort((a, b) => b.s - a.s);
-      count.textContent = `${res.length} ${res.length === 1 ? 'match' : 'matches'}`;
-      list.innerHTML = res.length ? res.map(x => `
-        <a class="fres__item" href="${x.slug}.html">
-          <img src="assets/img/${x.r.image}" alt="">
-          <span><b>${x.r.name}</b><small>${x.r.brands}</small></span>
-          <span class="fres__match">${Math.max(35, Math.round(x.s / Math.max(max, 1) * 100))}% fit</span>
-        </a>`).join('') : '<p class="fres__empty">No direct match. Talk to a specialist and we will point you to the right system.</p>';
-      if (motion) gsap.fromTo($$('.fres__item', list), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease, stagger: .06 });
+      count.textContent = res.length + (res.length === 1 ? ' system' : ' systems');
+      list.innerHTML = res.length ? res.map(x => {
+        const fit = Math.max(35, Math.round(x.s / Math.max(max, 1) * 100));
+        return '<a class="fx__item" href="' + x.slug + '.html">' +
+          '<img src="assets/img/' + x.r.image + '" alt="">' +
+          '<span><b>' + x.r.name + '</b><small>' + x.r.brands + '</small><span class="fx__meter"><i data-fit="' + (fit / 100) + '"></i></span></span>' +
+          '<span class="fx__pct">' + fit + '%</span></a>';
+      }).join('') : '<p class="fx__none">No direct match yet. Talk to a specialist and we will point you to the right system.</p>';
+      requestAnimationFrame(() => requestAnimationFrame(() => $$('.fx__meter i', list).forEach(i => i.style.setProperty('--fit', i.dataset.fit))));
+      if (motion) gsap.fromTo($$('.fx__item', list), { x: 16, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease, stagger: .06 });
       const p = new URLSearchParams();
       if (res[0]) p.set('product', res[0].r.name);
       if (type) p.set('project_type', labels[type]);
-      p.set('notes', 'Solution Finder shortlist: ' + (res.map(x => x.r.name).join(', ') || 'none') + (areas.length ? ` | Areas: ${areas.map(a => labels[a]).join(', ')}` : '') + (needs.length ? ` | Priorities: ${needs.map(n => labels[n]).join(', ')}` : ''));
+      p.set('notes', 'Solution Finder shortlist: ' + (res.map(x => x.r.name).join(', ') || 'none') +
+        (areas.length ? ' | Areas: ' + areas.map(a => labels[a]).join(', ') : '') +
+        (needs.length ? ' | Priorities: ' + needs.map(n => labels[n]).join(', ') : ''));
       quote.href = 'contact.html?' + p.toString() + '#quote';
       window.dataLayer.push({ event: 'finder_update', finder_type: type || '', finder_matches: res.length });
     };
-    finder.addEventListener('change', update);
+    finder.addEventListener('change', e => {
+      update();
+      if (e.target.name === 'type' && cur === 0) setTimeout(() => show(1, 1), 420);
+    });
+    show(0);
   }
 
   /* ---------------- Consultation slots ---------------- */

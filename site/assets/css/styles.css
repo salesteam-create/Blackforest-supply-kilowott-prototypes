@@ -1095,3 +1095,8 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
 .flow__panel.is-on::before { opacity: 1; transition: opacity .6s; }
 .flow__panel:not(.is-on) .flow__copy > * { transition: opacity .3s, transform .3s; }
 @media (prefers-reduced-motion: reduce) { .flow__panel.is-on .flow__img { transform: none; } }
+
+/* Tighter headline leading (split-line wrappers no longer add extra space) */
+.line > span { vertical-align: top; }
+h1 { line-height: 1; }
+h1 .line, h2 .line { vertical-align: top; }

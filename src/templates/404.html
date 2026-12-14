@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import arrow %}
+{% block main %}
+<section class="solo">
+  <div>
+    <div class="solo__big" aria-hidden="true" data-hero-in>404</div>
+    <h1 data-split="hero">This page is not on the drawings<em class="bang">.</em></h1>
+    <p class="lede" data-hero-in>The link may be old, or the page has moved. Try a product category or send us a quote request.</p>
+    <div data-hero-in><a class="btn btn--light" href="index.html#products">See all products {{ arrow() }}</a><a class="btn btn--ghost" href="contact.html">Request a quote</a></div>
+  </div>
+</section>
+{% endblock %}

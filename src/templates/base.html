@@ -1,0 +1,120 @@
+{%- from "_macros.html" import arrow -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="noindex, nofollow"><!-- prototype only: remove at launch -->
+<link rel="canonical" href="https://www.thebfsupply.com/{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blackforest Supply">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('bf-loaded')||{{ 'true' if not loader else 'false' }})document.documentElement.classList.add('no-loader')}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WholesaleStore",
+  "@id": "https://www.thebfsupply.com/#org",
+  "name": "Blackforest Supply",
+  "url": "https://www.thebfsupply.com/",
+  "logo": "https://www.thebfsupply.com/assets/img/bf-mark.png",
+  "description": "Columbus, Ohio distributor of commercial building exterior systems: metal wall and roof panels, insulated metal panels, rainscreen, louvers, soffits and trim, and S-5! snow retention, from ATAS, Central States, CENTRIA and S-5!.",
+  "address": {"@type": "PostalAddress", "streetAddress": "1650 Watermark Dr", "addressLocality": "Columbus", "addressRegion": "OH", "postalCode": "43215", "addressCountry": "US"},
+  "areaServed": ["Ohio", "United States"],
+  "brand": [{"@type": "Brand", "name": "ATAS International"}, {"@type": "Brand", "name": "Central States"}, {"@type": "Brand", "name": "CENTRIA"}, {"@type": "Brand", "name": "S-5!"}],
+  "knowsAbout": ["Metal wall panels", "Insulated metal panels", "Standing seam metal roofing", "Rainscreen panels", "Architectural louvers", "Metal soffit panels", "Snow retention", "Roof attachments"]
+}
+</script>
+{% block schema %}{% endblock %}
+</head>
+<body class="{{ body_class }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><span class="cursor__label"></span></div>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <img class="loader__mark" src="assets/img/bf-mark.png" alt="">
+    <div class="loader__bar"><i></i></div>
+    <span class="loader__count">000</span>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html" aria-label="Blackforest Supply home">
+      <img src="assets/img/bf-mark.png" alt="" width="30" height="20"><span>Blackforest Supply</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__drop" data-drop>
+        <button type="button" aria-expanded="false" aria-controls="mega">Products
+          <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+        <div class="mega" id="mega">
+          {% for c in categories %}
+          <a href="{{ c.slug }}.html"><img src="assets/img/{{ c.image }}" alt="" loading="lazy"><span><b>{{ c.name }}</b><small>{{ c.brands | map(attribute='name') | join(', ') }}</small></span></a>
+          {% endfor %}
+          <div class="mega__foot"><span>Not sure which system fits?</span><a class="link-u" href="index.html#finder">Use the Solution Finder</a></div>
+        </div>
+      </div>
+      <a href="index.html#finder">Solution Finder</a>
+      <a href="index.html#markets">Markets</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="about.html" {% if page == 'about' %}aria-current="page"{% endif %}>About</a>
+      <a href="contact.html" {% if page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+    </nav>
+    <div class="hdr__cta">
+      <a class="hdr__phone" href="tel:+16145550142" data-track="phone">(614) 555-0142</a>
+      <a class="btn btn--light" href="contact.html" data-magnetic>Request a Quote {{ arrow() }}</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mnav" aria-label="Mobile">
+  <small>Products</small>
+  {% for c in categories %}<a class="mnav__sub" href="{{ c.slug }}.html">{{ c.name }}</a>{% endfor %}
+  <small>Company</small>
+  <a href="index.html#finder">Solution Finder</a>
+  <a href="index.html#projects">Projects</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a class="btn btn--light btn--block" href="contact.html">Request a Quote {{ arrow() }}</a>
+</nav>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <a class="brand" href="index.html"><img src="assets/img/bf-mark.png" alt="" width="40" height="27" style="width:40px"><span style="font-size:16px">Blackforest Supply</span></a>
+      <p>Columbus, Ohio distributor of commercial building exterior systems from ATAS, Central States, CENTRIA and S-5!. Quotes, submittals and delivery coordination for contractors.</p>
+    </div>
+    <div class="ftr__mid">
+      <div class="ftr__copy">© 2026 Blackforest Supply. All rights reserved.<br><br>Prototype by Kilowott</div>
+      <div><h4>Products</h4><ul>{% for c in categories %}<li><a href="{{ c.slug }}.html">{{ c.name }}</a></li>{% endfor %}</ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="index.html#finder">Solution Finder</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="contact.html">Contact and quotes</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
+      <div><h4>Visit</h4><address>1650 Watermark Dr<br>Columbus, OH 43215<br><br><a href="tel:+16145550142" data-track="phone">(614) 555-0142</a><br><a href="mailto:quotes@thebfsupply.com" data-track="email">quotes@thebfsupply.com</a></address></div>
+    </div>
+    <div class="ftr__legal">
+      <p>Product information on this website is for general guidance. Specifications, finishes, availability and warranties are set by each manufacturer and are confirmed with every quote. ATAS, Central States, CENTRIA and S-5! are trademarks of their respective owners.</p>
+    </div>
+    <div class="ftr__giant" aria-hidden="true" data-giant>{% for ch in 'BLACKFOREST' %}<span>{{ ch }}</span>{% endfor %}</div>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

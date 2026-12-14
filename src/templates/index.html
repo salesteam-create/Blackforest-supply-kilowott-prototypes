@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+{% from "_macros.html" import arrow, check, cross, corner, sec_head, quote_form, faq_block, faq_schema, cat_card %}
+{% set faqs = [
+  {"q": "What does Blackforest Supply do?", "a": "Blackforest Supply is a Columbus, Ohio distributor of commercial building exterior systems. We supply metal wall and roof panels, insulated metal panels, rainscreen and composite panels, louvers, soffits and trim, and S-5! snow retention to contractors, GCs, metal building builders and architects."},
+  {"q": "Which brands does Blackforest Supply carry?", "a": "We supply ATAS International, Central States, CENTRIA and S-5!. Each product category page lists the brands available for that category."},
+  {"q": "Can I order online?", "a": "Projects are quoted, not ordered online. Send drawings or a spec section through any quote form and a specialist replies with pricing, lead times and any questions, usually within one business day."},
+  {"q": "Where does Blackforest Supply deliver?", "a": "We are based at 1650 Watermark Dr, Columbus, OH 43215. Add your project ZIP code to the quote request and we will confirm delivery options and freight for your site."},
+  {"q": "Can you suggest alternatives when a specified product has a long lead time?", "a": "Yes. Across the brands we carry we can suggest approved equivalents and support the submittal so the change can be reviewed quickly."}
+] %}
+{% block schema %}{{ faq_schema(faqs) }}{% endblock %}
+{% block main %}
+
+<!-- HERO -->
+<section class="hero" data-hero>
+  <div class="hero__media" aria-hidden="true">
+    <div class="hero__slide is-on" style="background-image:url('assets/img/bldg-modern.webp')"></div>
+    <div class="hero__slide" style="background-image:url('assets/img/facade-panels.webp')"></div>
+    <div class="hero__slide" style="background-image:url('assets/img/towers-dark.webp')"></div>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__dots" aria-hidden="true"><button tabindex="-1"><i></i></button><button tabindex="-1"><i></i></button><button tabindex="-1"><i></i></button></div>
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow" data-hero-in>Commercial exterior systems distributor · Columbus, Ohio</span>
+      <h1 style="margin-top:22px" data-split="hero">Exterior systems, supplied on schedule<em class="bang">!</em></h1>
+      <p class="lede" data-hero-in>Metal wall and roof panels, rainscreen, louvers, soffits and snow retention from ATAS, Central States, CENTRIA and S-5!. Quoted fast for contractors who cannot afford a slipped schedule.</p>
+      <div class="hero__ctas" data-hero-in>
+        <a class="btn btn--light" href="#quote" data-magnetic>Request a Quote {{ arrow() }}</a>
+        <a class="btn btn--ghost" href="#finder">Find the right system</a>
+      </div>
+    </div>
+    <aside class="hero__card frame" data-hero-in aria-label="At a glance">
+      <span class="tag">Quote desk</span>
+      <dl>
+        <div><dt data-count="4">4</dt><dd>Brands supplied</dd></div>
+        <div><dt data-count="6">6</dt><dd>Product categories</dd></div>
+        <div><dt>1 day</dt><dd>Quote response target</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<!-- BRAND MARQUEE -->
+<section class="trust" aria-label="Brands we supply">
+  <p data-reveal>Distributor of exterior building systems from</p>
+  <div class="marquee" data-reveal="fade">
+    <div class="marquee__track">
+      {% for r in range(2) %}{% for b in ['ATAS International','Central States','CENTRIA','S-5!','ATAS International','Central States','CENTRIA','S-5!'] %}
+      <span class="marquee__item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 15L9 3l7 12z"/><path d="M5.5 15L9 9l3.5 6"/></svg>{{ b }}</span>
+      {% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec" id="products">
+  <div class="wrap">
+    {{ sec_head('Our product categories', 'Every category has its own page with the brands we supply, profiles, gauges, finishes, spec sheets and a quote form.') }}
+    <div class="cats" data-stagger>
+      {% for c in categories %}{{ cat_card(c, loop.index) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SMART PRODUCT & SOLUTION FINDER -->
+<section class="sec finder" id="finder">
+  <div class="wrap finder__grid">
+    <div class="finder__intro">
+      <span class="eyebrow" data-reveal>Smart Product &amp; Solution Finder</span>
+      <h2 data-split>Start with the project<em class="bang">.</em> Not the catalog.</h2>
+      <p class="lede" data-reveal>Answer three quick questions and see which systems and brands fit. Then send the shortlist to a specialist with one click.</p>
+      <ol class="finder__steps" data-stagger>
+        <li><b>01</b>Tell us the project type</li>
+        <li><b>02</b>Pick where on the building</li>
+        <li><b>03</b>Choose what matters most</li>
+      </ol>
+    </div>
+    <div class="finder__app frame" data-reveal data-finder>
+      <form onsubmit="return false">
+        <fieldset class="fq"><legend>Project type <span>01 / 03</span></legend>
+          <div class="opts">
+            {% for v,l in [('commercial','Commercial'),('industrial','Industrial or warehouse'),('metal','Metal building'),('datacenter','Data center'),('institutional','Institutional'),('agricultural','Agricultural'),('retrofit','Re-roof or re-clad')] %}
+            <label class="opt"><input type="radio" name="type" value="{{ v }}"><span>{{ l }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset class="fq"><legend>Where on the building <span>02 / 03</span></legend>
+          <div class="opts">
+            {% for v,l in [('roof','Roof'),('wall','Walls and facade'),('openings','Openings and ventilation'),('edges','Edges, eaves and overhangs')] %}
+            <label class="opt"><input type="checkbox" name="area" value="{{ v }}"><span>{{ l }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset class="fq"><legend>What matters most <span>03 / 03</span></legend>
+          <div class="opts">
+            {% for v,l in [('thermal','Thermal performance'),('look','Architectural look'),('speed','Speed and budget'),('weather','Weather and water'),('snow','Snow and rooftop safety'),('air','Airflow and screening')] %}
+            <label class="opt"><input type="checkbox" name="need" value="{{ v }}"><span>{{ l }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </form>
+      <div class="fres">
+        <div class="fres__head"><b>Systems that fit</b><span class="fres__count" data-fcount>0 matches</span></div>
+        <div class="fres__list" data-flist><p class="fres__empty">Pick where on the building to see matching systems.</p></div>
+        <div class="fres__actions"><a class="btn btn--light" href="contact.html" data-fquote>Send this shortlist for a quote {{ arrow() }}</a><a class="btn btn--ghost" href="contact.html#book">Talk to a specialist</a></div>
+      </div>
+      <script type="application/json" data-frules>{{ finder_rules | tojson }}</script>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="stats__head"><h2 data-split>One distributor for the whole exterior, from first quote to final delivery.</h2></div>
+    <div class="srows">
+      <div class="srow" data-row><span class="tag">Manufacturer brands under one roof</span><span class="srow__val" data-count="4">4</span></div>
+      <div class="srow" data-row><span class="tag">Exterior product categories</span><span class="srow__val" data-count="6">6</span></div>
+      <div class="srow" data-row><span class="tag">Quote response target</span><span class="srow__val"><span data-count="1">1</span><small>business day</small></span></div>
+      <div class="srow" data-row><span class="tag">Capability pillars, from envelope to data center</span><span class="srow__val" data-count="4">4</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE TO DELIVERY (pinned) -->
+<section class="sec flow" data-flow>
+  <div class="wrap">
+    <div class="flow__head">
+      <div><h2 data-split>From quote to delivery</h2><p class="lede">You stay in the loop from the first drawing to the day the trucks arrive.</p></div>
+      <div class="tabs" role="tablist">
+        <button class="tab is-on" role="tab" data-flow-tab="0">Send Drawings</button>
+        <button class="tab" role="tab" data-flow-tab="1">Quote &amp; Submittals</button>
+        <button class="tab" role="tab" data-flow-tab="2">Delivery</button>
+      </div>
+    </div>
+    <div class="flow__stage frame">
+      {% for p in [
+        {'img':'plans.webp','step':'Step 01','h':'Send your drawings','p':'Upload plans, elevations or a spec section. The more detail you share, the faster and tighter the quote.','c':['Drawings, DWG and spec sections accepted','Brand and profile matched to the spec','A real specialist reviews every request']},
+        {'img':'team-onsite.webp','step':'Step 02','h':'Quote and submittals','p':'We do the takeoff and return pricing, lead times and approved alternates, then support submittals through approval.','c':['Itemized quote with trim and fasteners','Lead times confirmed in writing','Submittal and color sample support']},
+        {'img':'site-aerial.webp','step':'Step 03','h':'Delivered to your site','p':'Deliveries are coordinated with your schedule so panels, trim and attachments arrive together and on time.','c':['Delivery windows agreed up front','Complete, checked packages','One contact through closeout']}
+      ] %}
+      <div class="flow__panel{% if loop.first %} is-on{% endif %}" data-flow-panel role="tabpanel">
+        <div class="flow__img" style="background-image:url('assets/img/{{ p.img }}')"></div>
+        <div class="flow__copy">
+          <span class="flow__step">{{ p.step }}</span>
+          <h3>{{ p.h }}</h3>
+          <p>{{ p.p }}</p>
+          <ul class="checks">{% for c in p.c %}<li>{{ check() }}{{ c }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="flow__progress"><i data-flow-bar></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="sec">
+  <div class="wrap">
+    {{ sec_head('Most suppliers fall short<em class="bang">!</em> We don&#39;t', 'Contractors need a distributor that answers fast, knows the products and keeps the job moving, not just the lowest line-item price.') }}
+    <div class="vs" data-stagger>
+      <div class="vs__card vs__card--them frame">
+        <span class="tag">The usual way</span>
+        <ul>
+          <li>{{ cross() }}Brands split across several suppliers</li>
+          <li>{{ cross() }}Generic contact forms and slow replies</li>
+          <li>{{ cross() }}Lead times discovered too late</li>
+          <li>{{ cross() }}Trim and accessories ordered separately</li>
+          <li>{{ cross() }}No help with submittals or alternates</li>
+          <li>{{ cross() }}Nobody to call when the spec changes</li>
+        </ul>
+      </div>
+      <div class="vs__card vs__card--us frame">
+        <span class="tag">The Blackforest way</span>
+        <ul>
+          <li>{{ check() }}ATAS, Central States, CENTRIA and S-5! from one source</li>
+          <li>{{ check() }}Quote response within one business day</li>
+          <li>{{ check() }}Lead times confirmed with every quote</li>
+          <li>{{ check() }}Complete packages: panels, trim, fasteners, attachments</li>
+          <li>{{ check() }}Submittal support and approved alternates</li>
+          <li>{{ check() }}A named specialist from quote to closeout</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section class="sec" id="markets">
+  <div class="wrap mkts" data-markets>
+    <div class="mkts__side">
+      <h2 data-split>Markets we serve</h2>
+      <p class="lede" data-reveal>Each market has its own standards, schedules and documentation needs.</p>
+      <ul class="mkts__list" data-stagger>
+        {% for m in markets %}
+        <li><button class="mkts__btn{% if loop.first %} is-on{% endif %}" data-mkt="{{ loop.index0 }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 7h8M7 3v8"/></svg>{{ m.name }}</button></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="mkts__stage frame" data-reveal>
+      {% for m in markets %}
+      <div class="mkts__pane{% if loop.first %} is-on{% endif %}" data-mkt-pane>
+        <img src="assets/img/{{ m.img }}" alt="{{ m.alt }}" loading="lazy">
+        <div class="mkts__cap"><b>{{ m.name }}</b><p>{{ m.text }}</p><div class="chips">{% for s in m.systems %}<span class="chip">{{ s }}</span>{% endfor %}</div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FOUR PILLARS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-split>Beyond the exterior</h2><p class="lede" data-reveal>Exterior systems lead, backed by four capability pillars for complex, high-stakes projects.</p></div>
+    <div class="proc" data-proc>
+      <div class="proc__rail"><i data-proc-bar></i></div>
+      {% for p in [
+        ('Specialty Building Systems','Specialty envelope and architectural finish partner: air barriers, facade systems, expansion joints and more.'),
+        ('Operational Construction Support','Managed jobsite equipment and facilities aligned with construction management.'),
+        ('Data Center Evolution','Rapid-response retrofit and expansion partner for ongoing Day 2 infrastructure upgrades.'),
+        ('Prefabricated & Modular','Specialty systems integration focused on repeatability, schedule, labor reduction and offsite QA/QC.')
+      ] %}
+      <div data-reveal style="transition-delay:{{ loop.index0 * 90 }}ms"><span class="proc__n">0{{ loop.index }}</span><h3>{{ p[0] }}</h3><p>{{ p[1] }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    {{ sec_head('Recent projects', 'Verified project stories with real photography, the systems involved and the outcome. <span class="sample">Sample content, to be replaced with approved projects</span>') }}
+    <div class="projs" data-stagger>
+      {% for p in [
+        {'img':'roof-cupola.webp','name':'Regional campus','type':'Institutional','loc':'Central Ohio','h':'Standing seam re-roof with snow retention, phased around an occupied building.','sys':'ATAS standing seam · S-5! snow retention'},
+        {'img':'wall-gold.webp','name':'Distribution center','type':'Industrial','loc':'Ohio','h':'Insulated metal panel envelope for a temperature-controlled warehouse.','sys':'CENTRIA insulated panels · trim and closures'},
+        {'img':'curve.webp','name':'Medical office','type':'Commercial','loc':'Midwest','h':'Rainscreen facade and sunshades matched to the architect\'s color palette.','sys':'ATAS rainscreen · louvers and sunshades'}
+      ] %}
+      <article class="proj" data-cursor="Sample">
+        <div class="proj__media frame"><img src="assets/img/{{ p.img }}" alt="" loading="lazy" data-parallax="6"><div class="proj__label"><span><i></i>{{ p.name }}</span></div></div>
+        <div class="proj__meta"><span class="chip">{{ p.type }}</span><span class="chip">{{ p.loc }}</span></div>
+        <h3>{{ p.h }}</h3>
+        <p class="proj__sys">{{ p.sys }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS BAND -->
+<section class="band" aria-label="Brands">
+  <div class="band__bg" style="background-image:url('assets/img/steel-frame.webp')" data-parallax="14"></div>
+  <div class="wrap">
+    <div class="brandset" data-stagger>
+      {% for b,s in [('ATAS','International'),('Central States','Metal panels'),('CENTRIA','Wall systems'),('S-5!','Roof attachments')] %}
+      <div class="bmark frame"><div><b>{{ b }}</b><small>{{ s }}</small></div></div>
+      {% endfor %}
+    </div>
+    <p class="big" data-reveal>Every brand we carry is named, documented and quoted directly. <span>Spec sheets, finish warranties and submittal data are available for every product category, so procurement stays on track.</span></p>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="sec">
+  <div class="wrap">
+    {{ sec_head('Built for the people who build', 'From the first bid to the final punch list, each team gets what it needs from us.') }}
+    <div class="auds" data-stagger>
+      {% for a in [
+        {'q':'“Help me price the exterior package fast, with every brand on one quote.”','need':'Complete packages, confirmed lead times and one contact for the whole envelope.','who':'General contractors','sub':'Bid and procurement teams','ico':'M3 14V6l6-4 6 4v8M7 14v-4h4v4'},
+        {'q':'“I need the right profile, trim and attachments on site when my crew is ready.”','need':'Matched trim and fasteners, S-5! layouts and delivery windows that fit the install.','who':'Subcontractors and installers','sub':'Roofing and wall panel crews','ico':'M2 12h14M4 12V7h10v5M7 7V4h4v3'},
+        {'q':'“Show me the system data and finishes so I can specify with confidence.”','need':'Spec sections, details, finish charts and support with approved equivalents.','who':'Architects and specifiers','sub':'Design and spec writers','ico':'M3 15l4-12 4 12M5 10h4M13 3v12'},
+        {'q':'“Tell me what fits my building and who I can talk to about it.”','need':'Clear options by building type and a direct route to a specialist.','who':'Owners and developers','sub':'Facilities and project leads','ico':'M3 15V3h12v12M7 7h4M7 11h4'}
+      ] %}
+      <div class="aud frame">
+        <q>{{ a.q }}</q>
+        <div class="aud__foot">
+          <p class="aud__need">{{ a.need }}</p>
+          <div class="aud__who"><span class="aud__ico"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="{{ a.ico }}"/></svg></span><span><b>{{ a.who }}</b><small>{{ a.sub }}</small></span></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ faq_block(faqs) }}
+{{ quote_form(categories, form_name='Home quote', title='Get in touch') }}
+
+{% endblock %}

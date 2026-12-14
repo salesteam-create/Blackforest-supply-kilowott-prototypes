@@ -936,3 +936,12 @@ h1, h2, h3, h4, h5, h6,
 .ptable th, .ptable td:first-child, .ptable .q button, .bro b, .dl b, .spec .tag,
 .pillar__b span, .value span, .mission, .band p.big, .ftr h4,
 .f label, .f .lbl, .file, .cap__row b, .ok h3, .solo__big, .ftr__giant { font-family: var(--display); }
+
+/* Button height cap: 48px max (44px min touch target) */
+.btn, .btn--block { --h: 48px; }
+.hdr .btn { --h: 44px; }
+.subnav .btn { --h: 40px; }
+.tab, .mkts__btn { height: 48px; }
+.f input, .f select { height: 48px; }
+@media (max-width: 767px) { .tab, .mkts__btn { height: 44px; } }
+.opt span { padding: 10px 16px; max-height: 48px; }

@@ -913,3 +913,10 @@ body:not(.hdr-hidden) .subnav { top: 61px; }
 @media (prefers-reduced-motion: reduce) {
   .cat__go { max-height: none !important; margin-top: 18px !important; padding-top: 14px !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Rounded buttons site-wide */
+:root { --btn-r: 8px; }
+.btn, .tab, .mkts__btn, .seg, .seg button, .opt span, .ptable .q button, .subnav .btn, .burger, .hero__dots button { border-radius: var(--btn-r); }
+.seg button { border-radius: calc(var(--btn-r) - 3px); }
+.hero__dots button { border-radius: 2px; }
+.btn::before, .tab::before { border-radius: inherit; }

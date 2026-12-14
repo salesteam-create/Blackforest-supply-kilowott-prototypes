@@ -1070,3 +1070,9 @@ html:not(.js) .fx__s + .fx__s { margin-top: 40px; }
 .fx__bar { grid-template-columns: auto 1fr; }
 .fx__prog { justify-self: end; }
 @media (max-width: 991px) { .fx__prog { justify-self: stretch; } }
+
+/* All buttons: 44px */
+.btn, .btn--block, .hdr .btn, .subnav .btn { --h: 44px; }
+.tab, .mkts__btn, .fx__o span, .fx__back { height: 44px; }
+.opt span { height: 44px; padding: 0 16px; display: inline-flex; align-items: center; }
+.seg button { height: 38px; }
